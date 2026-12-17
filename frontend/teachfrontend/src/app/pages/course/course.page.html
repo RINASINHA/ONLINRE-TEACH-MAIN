@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Course Management</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Add Course Form -->
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Add New Course</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="addCourse()">
+        <ion-item>
+          <ion-label position="floating">Course ID</ion-label>
+          <ion-input
+            name="c_id"
+            type="number"
+            min="1"
+            step="1"
+            required
+            [(ngModel)]="c_id"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Course Name</ion-label>
+          <ion-input name="c_name" type="text" required [(ngModel)]="c_name"></ion-input>
+        </ion-item>
+
+        <ion-button
+          type="submit"
+          expand="block"
+          class="save-button"
+          [disabled]="!c_id || !c_name.trim()"
+        >
+          Save Course
+        </ion-button>
+      </form>
+
+      @if (message) {
+        <ion-text [color]="messageType === 'success' ? 'success' : 'danger'">
+          <p>{{ message }}</p>
+        </ion-text>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Course List -->
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Available Courses</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-button fill="outline" size="small" (click)="getCourses()"> Refresh Courses </ion-button>
+
+      @if (courses.length > 0) {
+        <ion-list>
+          @for (course of courses; track course.c_id) {
+            <ion-item>
+              <ion-label>
+                <h2>Course ID: {{ course.c_id }}</h2>
+                <p>Course Name: {{ course.c_name }}</p>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      } @else {
+        <p>No courses available.</p>
+      }
+    </ion-card-content>
+  </ion-card>
+</ion-content>

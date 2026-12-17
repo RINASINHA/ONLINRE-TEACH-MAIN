@@ -1,0 +1,40 @@
+ion-content {
+  --background: #f4f6f9;
+}
+
+ion-card {
+  margin: 15px 5px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+ion-card-title {
+  font-size: 21px;
+  font-weight: bold;
+  color: #2457a7;
+}
+
+ion-item {
+  margin-top: 10px;
+  --background: #ffffff;
+}
+
+.save-button {
+  margin-top: 25px;
+  --border-radius: 8px;
+  font-weight: bold;
+}
+
+ion-list {
+  margin-top: 15px;
+  background: transparent;
+}
+
+ion-list ion-item {
+  --border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+p {
+  font-size: 14px;
+}

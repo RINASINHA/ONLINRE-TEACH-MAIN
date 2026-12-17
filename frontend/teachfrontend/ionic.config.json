@@ -1,0 +1,7 @@
+{
+  "name": "teachfrontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
